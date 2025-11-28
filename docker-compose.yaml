@@ -1,0 +1,16 @@
+services:
+  costumer_db:
+    image: postgres:16
+    restart: always
+    container_name: costumer_db
+    environment:
+      POSTGRES_DB: costumer_db
+      POSTGRES_USER: costumer_admin
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

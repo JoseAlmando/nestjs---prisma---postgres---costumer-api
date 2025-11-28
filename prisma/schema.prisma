@@ -1,0 +1,31 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Costumer {
+  id         String    @id @default(uuid())
+  identifier String    @unique
+  name       String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  addresses  Address[]
+}
+
+model Address {
+  id          String   @id @default(uuid())
+  addressLine String
+  isPrimary   Boolean  @default(false)
+  costumerId  String
+  alias       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  costumer    Costumer @relation(fields: [costumerId], references: [id], onDelete: Cascade)
+
+  @@index([costumerId])
+}
