@@ -3,7 +3,7 @@ CREATE TABLE "Address" (
     "id" TEXT NOT NULL,
     "addressLine" TEXT NOT NULL,
     "isPrimary" BOOLEAN NOT NULL DEFAULT false,
-    "costumerId" TEXT NOT NULL,
+    "customerId" TEXT NOT NULL,
     "alias" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -12,21 +12,21 @@ CREATE TABLE "Address" (
 );
 
 -- CreateTable
-CREATE TABLE "Costumer" (
+CREATE TABLE "Customer" (
     "id" TEXT NOT NULL,
     "identifier" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    CONSTRAINT "Costumer_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "Customer_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
-CREATE INDEX "Address_costumerId_idx" ON "Address"("costumerId");
+CREATE INDEX "Address_customerId_idx" ON "Address"("customerId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Costumer_identifier_key" ON "Costumer"("identifier");
+CREATE UNIQUE INDEX "Customer_identifier_key" ON "Customer"("identifier");
 
 -- AddForeignKey
-ALTER TABLE "Address" ADD CONSTRAINT "Address_costumerId_fkey" FOREIGN KEY ("costumerId") REFERENCES "Costumer"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Address" ADD CONSTRAINT "Address_customerId_fkey" FOREIGN KEY ("customerId") REFERENCES "Customer"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

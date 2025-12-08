@@ -28,7 +28,7 @@ export type AddressMinAggregateOutputType = {
   id: string | null
   addressLine: string | null
   isPrimary: boolean | null
-  costumerId: string | null
+  customerId: string | null
   alias: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -38,7 +38,7 @@ export type AddressMaxAggregateOutputType = {
   id: string | null
   addressLine: string | null
   isPrimary: boolean | null
-  costumerId: string | null
+  customerId: string | null
   alias: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -48,7 +48,7 @@ export type AddressCountAggregateOutputType = {
   id: number
   addressLine: number
   isPrimary: number
-  costumerId: number
+  customerId: number
   alias: number
   createdAt: number
   updatedAt: number
@@ -60,7 +60,7 @@ export type AddressMinAggregateInputType = {
   id?: true
   addressLine?: true
   isPrimary?: true
-  costumerId?: true
+  customerId?: true
   alias?: true
   createdAt?: true
   updatedAt?: true
@@ -70,7 +70,7 @@ export type AddressMaxAggregateInputType = {
   id?: true
   addressLine?: true
   isPrimary?: true
-  costumerId?: true
+  customerId?: true
   alias?: true
   createdAt?: true
   updatedAt?: true
@@ -80,7 +80,7 @@ export type AddressCountAggregateInputType = {
   id?: true
   addressLine?: true
   isPrimary?: true
-  costumerId?: true
+  customerId?: true
   alias?: true
   createdAt?: true
   updatedAt?: true
@@ -163,7 +163,7 @@ export type AddressGroupByOutputType = {
   id: string
   addressLine: string
   isPrimary: boolean
-  costumerId: string
+  customerId: string
   alias: string | null
   createdAt: Date
   updatedAt: Date
@@ -194,22 +194,22 @@ export type AddressWhereInput = {
   id?: Prisma.StringFilter<"Address"> | string
   addressLine?: Prisma.StringFilter<"Address"> | string
   isPrimary?: Prisma.BoolFilter<"Address"> | boolean
-  costumerId?: Prisma.StringFilter<"Address"> | string
+  customerId?: Prisma.StringFilter<"Address"> | string
   alias?: Prisma.StringNullableFilter<"Address"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Address"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Address"> | Date | string
-  costumer?: Prisma.XOR<Prisma.CostumerScalarRelationFilter, Prisma.CostumerWhereInput>
+  customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
 }
 
 export type AddressOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   addressLine?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
-  costumerId?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
   alias?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  costumer?: Prisma.CostumerOrderByWithRelationInput
+  customer?: Prisma.CustomerOrderByWithRelationInput
 }
 
 export type AddressWhereUniqueInput = Prisma.AtLeast<{
@@ -219,18 +219,18 @@ export type AddressWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.AddressWhereInput | Prisma.AddressWhereInput[]
   addressLine?: Prisma.StringFilter<"Address"> | string
   isPrimary?: Prisma.BoolFilter<"Address"> | boolean
-  costumerId?: Prisma.StringFilter<"Address"> | string
+  customerId?: Prisma.StringFilter<"Address"> | string
   alias?: Prisma.StringNullableFilter<"Address"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Address"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Address"> | Date | string
-  costumer?: Prisma.XOR<Prisma.CostumerScalarRelationFilter, Prisma.CostumerWhereInput>
+  customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
 }, "id">
 
 export type AddressOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   addressLine?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
-  costumerId?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
   alias?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -246,7 +246,7 @@ export type AddressScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Address"> | string
   addressLine?: Prisma.StringWithAggregatesFilter<"Address"> | string
   isPrimary?: Prisma.BoolWithAggregatesFilter<"Address"> | boolean
-  costumerId?: Prisma.StringWithAggregatesFilter<"Address"> | string
+  customerId?: Prisma.StringWithAggregatesFilter<"Address"> | string
   alias?: Prisma.StringNullableWithAggregatesFilter<"Address"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Address"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Address"> | Date | string
@@ -259,14 +259,14 @@ export type AddressCreateInput = {
   alias?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  costumer: Prisma.CostumerCreateNestedOneWithoutAddressesInput
+  customer: Prisma.CustomerCreateNestedOneWithoutAddressesInput
 }
 
 export type AddressUncheckedCreateInput = {
   id?: string
   addressLine: string
   isPrimary?: boolean
-  costumerId: string
+  customerId: string
   alias?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -279,14 +279,14 @@ export type AddressUpdateInput = {
   alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  costumer?: Prisma.CostumerUpdateOneRequiredWithoutAddressesNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutAddressesNestedInput
 }
 
 export type AddressUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   addressLine?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  costumerId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -296,7 +296,7 @@ export type AddressCreateManyInput = {
   id?: string
   addressLine: string
   isPrimary?: boolean
-  costumerId: string
+  customerId: string
   alias?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -315,7 +315,7 @@ export type AddressUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   addressLine?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  costumerId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   alias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -335,7 +335,7 @@ export type AddressCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   addressLine?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
-  costumerId?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
   alias?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -345,7 +345,7 @@ export type AddressMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   addressLine?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
-  costumerId?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
   alias?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -355,51 +355,51 @@ export type AddressMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   addressLine?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
-  costumerId?: Prisma.SortOrder
+  customerId?: Prisma.SortOrder
   alias?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
-export type AddressCreateNestedManyWithoutCostumerInput = {
-  create?: Prisma.XOR<Prisma.AddressCreateWithoutCostumerInput, Prisma.AddressUncheckedCreateWithoutCostumerInput> | Prisma.AddressCreateWithoutCostumerInput[] | Prisma.AddressUncheckedCreateWithoutCostumerInput[]
-  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutCostumerInput | Prisma.AddressCreateOrConnectWithoutCostumerInput[]
-  createMany?: Prisma.AddressCreateManyCostumerInputEnvelope
+export type AddressCreateNestedManyWithoutCustomerInput = {
+  create?: Prisma.XOR<Prisma.AddressCreateWithoutCustomerInput, Prisma.AddressUncheckedCreateWithoutCustomerInput> | Prisma.AddressCreateWithoutCustomerInput[] | Prisma.AddressUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutCustomerInput | Prisma.AddressCreateOrConnectWithoutCustomerInput[]
+  createMany?: Prisma.AddressCreateManyCustomerInputEnvelope
   connect?: Prisma.AddressWhereUniqueInput | Prisma.AddressWhereUniqueInput[]
 }
 
-export type AddressUncheckedCreateNestedManyWithoutCostumerInput = {
-  create?: Prisma.XOR<Prisma.AddressCreateWithoutCostumerInput, Prisma.AddressUncheckedCreateWithoutCostumerInput> | Prisma.AddressCreateWithoutCostumerInput[] | Prisma.AddressUncheckedCreateWithoutCostumerInput[]
-  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutCostumerInput | Prisma.AddressCreateOrConnectWithoutCostumerInput[]
-  createMany?: Prisma.AddressCreateManyCostumerInputEnvelope
+export type AddressUncheckedCreateNestedManyWithoutCustomerInput = {
+  create?: Prisma.XOR<Prisma.AddressCreateWithoutCustomerInput, Prisma.AddressUncheckedCreateWithoutCustomerInput> | Prisma.AddressCreateWithoutCustomerInput[] | Prisma.AddressUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutCustomerInput | Prisma.AddressCreateOrConnectWithoutCustomerInput[]
+  createMany?: Prisma.AddressCreateManyCustomerInputEnvelope
   connect?: Prisma.AddressWhereUniqueInput | Prisma.AddressWhereUniqueInput[]
 }
 
-export type AddressUpdateManyWithoutCostumerNestedInput = {
-  create?: Prisma.XOR<Prisma.AddressCreateWithoutCostumerInput, Prisma.AddressUncheckedCreateWithoutCostumerInput> | Prisma.AddressCreateWithoutCostumerInput[] | Prisma.AddressUncheckedCreateWithoutCostumerInput[]
-  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutCostumerInput | Prisma.AddressCreateOrConnectWithoutCostumerInput[]
-  upsert?: Prisma.AddressUpsertWithWhereUniqueWithoutCostumerInput | Prisma.AddressUpsertWithWhereUniqueWithoutCostumerInput[]
-  createMany?: Prisma.AddressCreateManyCostumerInputEnvelope
+export type AddressUpdateManyWithoutCustomerNestedInput = {
+  create?: Prisma.XOR<Prisma.AddressCreateWithoutCustomerInput, Prisma.AddressUncheckedCreateWithoutCustomerInput> | Prisma.AddressCreateWithoutCustomerInput[] | Prisma.AddressUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutCustomerInput | Prisma.AddressCreateOrConnectWithoutCustomerInput[]
+  upsert?: Prisma.AddressUpsertWithWhereUniqueWithoutCustomerInput | Prisma.AddressUpsertWithWhereUniqueWithoutCustomerInput[]
+  createMany?: Prisma.AddressCreateManyCustomerInputEnvelope
   set?: Prisma.AddressWhereUniqueInput | Prisma.AddressWhereUniqueInput[]
   disconnect?: Prisma.AddressWhereUniqueInput | Prisma.AddressWhereUniqueInput[]
   delete?: Prisma.AddressWhereUniqueInput | Prisma.AddressWhereUniqueInput[]
   connect?: Prisma.AddressWhereUniqueInput | Prisma.AddressWhereUniqueInput[]
-  update?: Prisma.AddressUpdateWithWhereUniqueWithoutCostumerInput | Prisma.AddressUpdateWithWhereUniqueWithoutCostumerInput[]
-  updateMany?: Prisma.AddressUpdateManyWithWhereWithoutCostumerInput | Prisma.AddressUpdateManyWithWhereWithoutCostumerInput[]
+  update?: Prisma.AddressUpdateWithWhereUniqueWithoutCustomerInput | Prisma.AddressUpdateWithWhereUniqueWithoutCustomerInput[]
+  updateMany?: Prisma.AddressUpdateManyWithWhereWithoutCustomerInput | Prisma.AddressUpdateManyWithWhereWithoutCustomerInput[]
   deleteMany?: Prisma.AddressScalarWhereInput | Prisma.AddressScalarWhereInput[]
 }
 
-export type AddressUncheckedUpdateManyWithoutCostumerNestedInput = {
-  create?: Prisma.XOR<Prisma.AddressCreateWithoutCostumerInput, Prisma.AddressUncheckedCreateWithoutCostumerInput> | Prisma.AddressCreateWithoutCostumerInput[] | Prisma.AddressUncheckedCreateWithoutCostumerInput[]
-  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutCostumerInput | Prisma.AddressCreateOrConnectWithoutCostumerInput[]
-  upsert?: Prisma.AddressUpsertWithWhereUniqueWithoutCostumerInput | Prisma.AddressUpsertWithWhereUniqueWithoutCostumerInput[]
-  createMany?: Prisma.AddressCreateManyCostumerInputEnvelope
+export type AddressUncheckedUpdateManyWithoutCustomerNestedInput = {
+  create?: Prisma.XOR<Prisma.AddressCreateWithoutCustomerInput, Prisma.AddressUncheckedCreateWithoutCustomerInput> | Prisma.AddressCreateWithoutCustomerInput[] | Prisma.AddressUncheckedCreateWithoutCustomerInput[]
+  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutCustomerInput | Prisma.AddressCreateOrConnectWithoutCustomerInput[]
+  upsert?: Prisma.AddressUpsertWithWhereUniqueWithoutCustomerInput | Prisma.AddressUpsertWithWhereUniqueWithoutCustomerInput[]
+  createMany?: Prisma.AddressCreateManyCustomerInputEnvelope
   set?: Prisma.AddressWhereUniqueInput | Prisma.AddressWhereUniqueInput[]
   disconnect?: Prisma.AddressWhereUniqueInput | Prisma.AddressWhereUniqueInput[]
   delete?: Prisma.AddressWhereUniqueInput | Prisma.AddressWhereUniqueInput[]
   connect?: Prisma.AddressWhereUniqueInput | Prisma.AddressWhereUniqueInput[]
-  update?: Prisma.AddressUpdateWithWhereUniqueWithoutCostumerInput | Prisma.AddressUpdateWithWhereUniqueWithoutCostumerInput[]
-  updateMany?: Prisma.AddressUpdateManyWithWhereWithoutCostumerInput | Prisma.AddressUpdateManyWithWhereWithoutCostumerInput[]
+  update?: Prisma.AddressUpdateWithWhereUniqueWithoutCustomerInput | Prisma.AddressUpdateWithWhereUniqueWithoutCustomerInput[]
+  updateMany?: Prisma.AddressUpdateManyWithWhereWithoutCustomerInput | Prisma.AddressUpdateManyWithWhereWithoutCustomerInput[]
   deleteMany?: Prisma.AddressScalarWhereInput | Prisma.AddressScalarWhereInput[]
 }
 
@@ -411,7 +411,7 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
-export type AddressCreateWithoutCostumerInput = {
+export type AddressCreateWithoutCustomerInput = {
   id?: string
   addressLine: string
   isPrimary?: boolean
@@ -420,7 +420,7 @@ export type AddressCreateWithoutCostumerInput = {
   updatedAt?: Date | string
 }
 
-export type AddressUncheckedCreateWithoutCostumerInput = {
+export type AddressUncheckedCreateWithoutCustomerInput = {
   id?: string
   addressLine: string
   isPrimary?: boolean
@@ -429,30 +429,30 @@ export type AddressUncheckedCreateWithoutCostumerInput = {
   updatedAt?: Date | string
 }
 
-export type AddressCreateOrConnectWithoutCostumerInput = {
+export type AddressCreateOrConnectWithoutCustomerInput = {
   where: Prisma.AddressWhereUniqueInput
-  create: Prisma.XOR<Prisma.AddressCreateWithoutCostumerInput, Prisma.AddressUncheckedCreateWithoutCostumerInput>
+  create: Prisma.XOR<Prisma.AddressCreateWithoutCustomerInput, Prisma.AddressUncheckedCreateWithoutCustomerInput>
 }
 
-export type AddressCreateManyCostumerInputEnvelope = {
-  data: Prisma.AddressCreateManyCostumerInput | Prisma.AddressCreateManyCostumerInput[]
+export type AddressCreateManyCustomerInputEnvelope = {
+  data: Prisma.AddressCreateManyCustomerInput | Prisma.AddressCreateManyCustomerInput[]
   skipDuplicates?: boolean
 }
 
-export type AddressUpsertWithWhereUniqueWithoutCostumerInput = {
+export type AddressUpsertWithWhereUniqueWithoutCustomerInput = {
   where: Prisma.AddressWhereUniqueInput
-  update: Prisma.XOR<Prisma.AddressUpdateWithoutCostumerInput, Prisma.AddressUncheckedUpdateWithoutCostumerInput>
-  create: Prisma.XOR<Prisma.AddressCreateWithoutCostumerInput, Prisma.AddressUncheckedCreateWithoutCostumerInput>
+  update: Prisma.XOR<Prisma.AddressUpdateWithoutCustomerInput, Prisma.AddressUncheckedUpdateWithoutCustomerInput>
+  create: Prisma.XOR<Prisma.AddressCreateWithoutCustomerInput, Prisma.AddressUncheckedCreateWithoutCustomerInput>
 }
 
-export type AddressUpdateWithWhereUniqueWithoutCostumerInput = {
+export type AddressUpdateWithWhereUniqueWithoutCustomerInput = {
   where: Prisma.AddressWhereUniqueInput
-  data: Prisma.XOR<Prisma.AddressUpdateWithoutCostumerInput, Prisma.AddressUncheckedUpdateWithoutCostumerInput>
+  data: Prisma.XOR<Prisma.AddressUpdateWithoutCustomerInput, Prisma.AddressUncheckedUpdateWithoutCustomerInput>
 }
 
-export type AddressUpdateManyWithWhereWithoutCostumerInput = {
+export type AddressUpdateManyWithWhereWithoutCustomerInput = {
   where: Prisma.AddressScalarWhereInput
-  data: Prisma.XOR<Prisma.AddressUpdateManyMutationInput, Prisma.AddressUncheckedUpdateManyWithoutCostumerInput>
+  data: Prisma.XOR<Prisma.AddressUpdateManyMutationInput, Prisma.AddressUncheckedUpdateManyWithoutCustomerInput>
 }
 
 export type AddressScalarWhereInput = {
@@ -462,13 +462,13 @@ export type AddressScalarWhereInput = {
   id?: Prisma.StringFilter<"Address"> | string
   addressLine?: Prisma.StringFilter<"Address"> | string
   isPrimary?: Prisma.BoolFilter<"Address"> | boolean
-  costumerId?: Prisma.StringFilter<"Address"> | string
+  customerId?: Prisma.StringFilter<"Address"> | string
   alias?: Prisma.StringNullableFilter<"Address"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Address"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Address"> | Date | string
 }
 
-export type AddressCreateManyCostumerInput = {
+export type AddressCreateManyCustomerInput = {
   id?: string
   addressLine: string
   isPrimary?: boolean
@@ -477,7 +477,7 @@ export type AddressCreateManyCostumerInput = {
   updatedAt?: Date | string
 }
 
-export type AddressUpdateWithoutCostumerInput = {
+export type AddressUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   addressLine?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -486,7 +486,7 @@ export type AddressUpdateWithoutCostumerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type AddressUncheckedUpdateWithoutCostumerInput = {
+export type AddressUncheckedUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   addressLine?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -495,7 +495,7 @@ export type AddressUncheckedUpdateWithoutCostumerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type AddressUncheckedUpdateManyWithoutCostumerInput = {
+export type AddressUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   addressLine?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -510,66 +510,66 @@ export type AddressSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   addressLine?: boolean
   isPrimary?: boolean
-  costumerId?: boolean
+  customerId?: boolean
   alias?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  costumer?: boolean | Prisma.CostumerDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["address"]>
 
 export type AddressSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   addressLine?: boolean
   isPrimary?: boolean
-  costumerId?: boolean
+  customerId?: boolean
   alias?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  costumer?: boolean | Prisma.CostumerDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["address"]>
 
 export type AddressSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   addressLine?: boolean
   isPrimary?: boolean
-  costumerId?: boolean
+  customerId?: boolean
   alias?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  costumer?: boolean | Prisma.CostumerDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["address"]>
 
 export type AddressSelectScalar = {
   id?: boolean
   addressLine?: boolean
   isPrimary?: boolean
-  costumerId?: boolean
+  customerId?: boolean
   alias?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AddressOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "addressLine" | "isPrimary" | "costumerId" | "alias" | "createdAt" | "updatedAt", ExtArgs["result"]["address"]>
+export type AddressOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "addressLine" | "isPrimary" | "customerId" | "alias" | "createdAt" | "updatedAt", ExtArgs["result"]["address"]>
 export type AddressInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  costumer?: boolean | Prisma.CostumerDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }
 export type AddressIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  costumer?: boolean | Prisma.CostumerDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }
 export type AddressIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  costumer?: boolean | Prisma.CostumerDefaultArgs<ExtArgs>
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }
 
 export type $AddressPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Address"
   objects: {
-    costumer: Prisma.$CostumerPayload<ExtArgs>
+    customer: Prisma.$CustomerPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     addressLine: string
     isPrimary: boolean
-    costumerId: string
+    customerId: string
     alias: string | null
     createdAt: Date
     updatedAt: Date
@@ -967,7 +967,7 @@ readonly fields: AddressFieldRefs;
  */
 export interface Prisma__AddressClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  costumer<T extends Prisma.CostumerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CostumerDefaultArgs<ExtArgs>>): Prisma.Prisma__CostumerClient<runtime.Types.Result.GetResult<Prisma.$CostumerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  customer<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1000,7 +1000,7 @@ export interface AddressFieldRefs {
   readonly id: Prisma.FieldRef<"Address", 'String'>
   readonly addressLine: Prisma.FieldRef<"Address", 'String'>
   readonly isPrimary: Prisma.FieldRef<"Address", 'Boolean'>
-  readonly costumerId: Prisma.FieldRef<"Address", 'String'>
+  readonly customerId: Prisma.FieldRef<"Address", 'String'>
   readonly alias: Prisma.FieldRef<"Address", 'String'>
   readonly createdAt: Prisma.FieldRef<"Address", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Address", 'DateTime'>

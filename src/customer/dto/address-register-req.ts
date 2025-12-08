@@ -14,7 +14,7 @@ export class AddressRegisterReqDto {
 
   @ApiProperty()
   @IsString()
-  costumerId?: string;
+  customerId?: string;
 
   @ApiProperty()
   @IsString()
@@ -26,7 +26,7 @@ export class AddressRegisterRespDto {
   addressLine?: string;
   isPrimary?: boolean;
   alias?: string;
-  costumerId?: string;
+  customerId?: string;
   createdAt?: Date;
   updatedAt?: Date;
 

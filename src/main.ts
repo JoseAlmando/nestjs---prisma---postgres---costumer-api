@@ -7,10 +7,10 @@ async function bootstrap() {
 
   console.log('PORT', process.env.PORT);
   const config = new DocumentBuilder()
-    .setTitle('Costumer API')
-    .setDescription('The costumer API description')
+    .setTitle('Customer API')
+    .setDescription('The customer API description')
     .setVersion('1.0')
-    .addTag('costumer')
+    .addTag('customer')
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
 

@@ -8,6 +8,6 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Costumer.js'
+export type * from './models/Customer.js'
 export type * from './models/Address.js'
 export type * from './commonInputTypes.js'

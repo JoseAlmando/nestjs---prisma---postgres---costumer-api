@@ -51,7 +51,7 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Costumer: 'Costumer',
+  Customer: 'Customer',
   Address: 'Address'
 } as const
 
@@ -71,7 +71,7 @@ export const TransactionIsolationLevel = {
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const CostumerScalarFieldEnum = {
+export const CustomerScalarFieldEnum = {
   id: 'id',
   identifier: 'identifier',
   name: 'name',
@@ -79,14 +79,14 @@ export const CostumerScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type CostumerScalarFieldEnum = (typeof CostumerScalarFieldEnum)[keyof typeof CostumerScalarFieldEnum]
+export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
 
 
 export const AddressScalarFieldEnum = {
   id: 'id',
   addressLine: 'addressLine',
   isPrimary: 'isPrimary',
-  costumerId: 'costumerId',
+  customerId: 'customerId',
   alias: 'alias',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

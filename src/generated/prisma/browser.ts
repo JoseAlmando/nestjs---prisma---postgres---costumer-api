@@ -18,10 +18,10 @@ export { Prisma }
 export * as $Enums from './enums.js'
 export * from './enums.js';
 /**
- * Model Costumer
+ * Model Customer
  * 
  */
-export type Costumer = Prisma.CostumerModel
+export type Customer = Prisma.CustomerModel
 /**
  * Model Address
  * 

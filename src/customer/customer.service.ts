@@ -1,36 +1,35 @@
 import { HttpException, Injectable } from '@nestjs/common';
-import { ICostumerService } from './costumer.interface';
+import { ICustomerService } from './customer.interface';
 import { CustomerRegisterReqDto } from './dto/customer-register-req';
 import { CustomerRegisterRespDto } from './dto/customer-register-res';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { Costumer } from 'src/generated/prisma/client';
+import { Customer, Address } from 'src/generated/prisma/client';
 import {
   AddressRegisterReqDto,
   AddressRegisterRespDto,
 } from './dto/address-register-req';
-import { Address } from 'src/generated/prisma';
 
 @Injectable()
-export class CostumerService implements ICostumerService {
+export class CustomerService implements ICustomerService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findById(id: string): Promise<Costumer> {
-    const costumer = await this.prisma.costumer.findUnique({
+  async findById(id: string): Promise<Customer> {
+    const customer = await this.prisma.customer.findUnique({
       where: { id },
       include: {
         addresses: true,
       },
     });
 
-    if (!costumer) throw new Error('El cliente no existe.');
+    if (!customer) throw new Error('El cliente no existe.');
 
-    return costumer;
+    return customer;
   }
 
   async delete(id: string): Promise<boolean> {
     await this.findById(id);
 
-    const response = await this.prisma.costumer.delete({
+    const response = await this.prisma.customer.delete({
       where: { id },
     });
 
@@ -40,14 +39,14 @@ export class CostumerService implements ICostumerService {
   }
   async update(
     id: string,
-    costumer: CustomerRegisterReqDto,
-  ): Promise<Costumer> {
+    customer: CustomerRegisterReqDto,
+  ): Promise<Customer> {
     await this.findById(id);
 
-    return await this.prisma.costumer.update({
+    return await this.prisma.customer.update({
       where: { id },
       data: {
-        name: costumer.name,
+        name: customer.name,
       },
       include: {
         addresses: true,
@@ -58,13 +57,13 @@ export class CostumerService implements ICostumerService {
     id: string,
     address: AddressRegisterReqDto,
   ): Promise<Address> {
-    const costumer = await this.findById(id);
+    const customer = await this.findById(id);
 
     return (await this.prisma.$transaction(async (tx) => {
       if (address.isPrimary) {
         const primaryAddress = await tx.address.findFirst({
           where: {
-            costumerId: costumer.id,
+            customerId: customer.id,
             isPrimary: true,
           },
         });
@@ -86,7 +85,7 @@ export class CostumerService implements ICostumerService {
           addressLine: address.addressLine,
           isPrimary: address.isPrimary,
           alias: address.alias,
-          costumerId: costumer.id,
+          customerId: customer.id,
         },
       });
 
@@ -94,8 +93,8 @@ export class CostumerService implements ICostumerService {
     })) as Address;
   }
 
-  async findAll(): Promise<Costumer[]> {
-    return await this.prisma.costumer.findMany();
+  async findAll(): Promise<Customer[]> {
+    return await this.prisma.customer.findMany();
   }
 
   async create(
@@ -108,15 +107,15 @@ export class CostumerService implements ICostumerService {
     }
 
     return await this.prisma.$transaction(async (tx) => {
-      const isCosutomerExists = await tx.costumer.findUnique({
+      const isCustomerExists = await tx.customer.findUnique({
         where: { identifier },
       });
 
-      if (isCosutomerExists) {
+      if (isCustomerExists) {
         throw new HttpException('El cliente ya existe', 400);
       }
 
-      const response = await tx.costumer.create({
+      const response = await tx.customer.create({
         data: {
           name,
           identifier,
@@ -126,7 +125,7 @@ export class CostumerService implements ICostumerService {
       for (const address of addressList) {
         const primaryAnddress = await tx.address.findFirst({
           where: {
-            costumerId: response.id,
+            customerId: response.id,
             isPrimary: true,
           },
         });
@@ -142,7 +141,7 @@ export class CostumerService implements ICostumerService {
           data: {
             addressLine: address.addressLine,
             isPrimary: address.isPrimary,
-            costumerId: response.id,
+            customerId: response.id,
             alias: address.alias,
           },
         });
@@ -157,7 +156,7 @@ export class CostumerService implements ICostumerService {
         addressList: (
           await tx.address.findMany({
             where: {
-              costumerId: response.id,
+              customerId: response.id,
             },
           })
         ).map(
@@ -167,7 +166,7 @@ export class CostumerService implements ICostumerService {
               addressLine: address.addressLine,
               isPrimary: address.isPrimary,
               alias: address.alias ?? '',
-              costumerId: address.costumerId,
+              customerId: address.customerId,
               createdAt: address.createdAt,
               updatedAt: address.updatedAt,
             }),

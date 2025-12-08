@@ -8,7 +8,7 @@ datasource db {
   provider = "postgresql"
 }
 
-model Costumer {
+model Customer {
   id         String    @id @default(uuid())
   identifier String    @unique
   name       String
@@ -21,11 +21,11 @@ model Address {
   id          String   @id @default(uuid())
   addressLine String
   isPrimary   Boolean  @default(false)
-  costumerId  String
+  customerId  String
   alias       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  costumer    Costumer @relation(fields: [costumerId], references: [id], onDelete: Cascade)
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
 
-  @@index([costumerId])
+  @@index([customerId])
 }
